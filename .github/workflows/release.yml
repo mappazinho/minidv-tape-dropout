@@ -1,0 +1,25 @@
+# Pushing a tag such as v1.1 builds the plugin, tests it and publishes the setup as a release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: call .\build.cmd
+      - name: Test
+        shell: cmd
+        run: python -m pip install --quiet numpy opencv-python-headless && python ofx_host.py --test
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" MiniDVDropoutSetup.exe --title "MiniDV Tape Dropout ${GITHUB_REF_NAME#v}" \
+            --notes "Download **MiniDVDropoutSetup.exe**, close your video editor, run it and click **Install**. It needs 64-bit Windows and a video editor that supports OFX plugins, such as VEGAS Pro."

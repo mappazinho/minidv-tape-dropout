@@ -12,7 +12,7 @@ It isn't a glitch overlay and it doesn't scatter random squares. It copies how D
 
 You need 64-bit Windows and a video editor that supports OFX plugins.
 
-1. Download **[MiniDVDropoutSetup.exe](https://github.com/mappazinho/minidv-tape-dropout/raw/main/MiniDVDropoutSetup.exe)**.
+1. Download **[MiniDVDropoutSetup.exe](https://github.com/mappazinho/minidv-tape-dropout/releases/latest/download/MiniDVDropoutSetup.exe)**.
 2. Close your video editor, run the setup and click **Install**.
 3. Open your editor and look for **MiniDV Tape Dropout** in the video effects.
 
