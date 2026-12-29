@@ -12,14 +12,17 @@ It isn't a glitch overlay and it doesn't scatter random squares. It copies how D
 
 You need 64-bit Windows and a video editor that supports OFX plugins.
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
-2. Close your video editor.
-3. Run `install.cmd` and accept the Windows permission prompt. Windows may also warn that the file comes from the internet. It copies `MiniDVDropout.ofx.bundle` to `C:\Program Files\Common Files\OFX\Plugins`.
-4. Open your editor and look for **MiniDV Tape Dropout** in the video effects.
+1. Download **[MiniDVDropoutSetup.exe](https://github.com/mappazinho/minidv-tape-dropout/raw/main/MiniDVDropoutSetup.exe)**.
+2. Close your video editor, run the setup and click **Install**.
+3. Open your editor and look for **MiniDV Tape Dropout** in the video effects.
+
+Windows may warn you because the setup isn't signed. If it does, click **More info**, then **Run anyway**. The code for it is in [`setup.cpp`](setup.cpp).
+
+To update or remove the plugin, run the setup again.
+
+If you'd rather not run a setup, copy the `MiniDVDropout.ofx.bundle` folder to `C:\Program Files\Common Files\OFX\Plugins` yourself.
 
 It works in VEGAS Pro 2026. Other OFX editors haven't been tried. The editor has to let effects read earlier frames ("temporal clip access").
-
-To uninstall, delete `MiniDVDropout.ofx.bundle` from that folder.
 
 ## Settings
 
@@ -51,7 +54,7 @@ It only does the NTSC layout (no PAL), and it doesn't touch the sound.
 
 ## Build it yourself
 
-With Visual Studio and its C++ tools installed, run `build.cmd`. There is nothing else to download.
+With Visual Studio and its C++ tools installed, run `build.cmd`. It makes the plugin and the setup, and there is nothing else to download.
 
 `ofx_host.py` runs the plugin without a video editor. It needs Python with `numpy` and `opencv-python`:
 

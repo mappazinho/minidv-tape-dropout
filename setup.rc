@@ -1,0 +1,24 @@
+#include <windows.h>
+PLUGIN RCDATA "MiniDVDropout.ofx.bundle\\Contents\\Win64\\MiniDVDropout.ofx"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "mappazinho"
+      VALUE "FileDescription", "MiniDV Tape Dropout setup"
+      VALUE "FileVersion", "1.0"
+      VALUE "ProductName", "MiniDV Tape Dropout"
+      VALUE "ProductVersion", "1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
